@@ -2866,14 +2866,14 @@
       "title": "Overall",
       "type": "text",
       "gridPos": {
-        "h": 3,
-        "w": 24,
         "x": 0,
-        "y": 110
+        "y": 110,
+        "w": 24,
+        "h": 2
       },
       "options": {
-        "mode": "markdown",
-        "content": "Database totals include primaries and replicas"
+        "mode": "html",
+        "content": "<div style=\"line-height:18px\">Database totals include primaries and replicas</div>"
       },
       "transparent": true
     },
@@ -2887,10 +2887,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 113
+        "y": 112,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -2969,10 +2969,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 113
+        "y": 112,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -3051,10 +3051,10 @@
       },
       "description": "Cache usage is separate from index RAM. No capacity or utilization percentage is inferred.",
       "gridPos": {
-        "h": 8,
-        "w": 24,
         "x": 0,
-        "y": 121
+        "y": 120,
+        "w": 24,
+        "h": 8
       },
       "targets": [
         {
@@ -3133,10 +3133,10 @@
       },
       "description": "Largest index RAM footprint reported separately by each Redis process, including replicas. The metric reports a size, without identifying the index.",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 129
+        "y": 128,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -3203,10 +3203,10 @@
       },
       "description": "Largest index SST footprint reported separately by each Redis process, including replicas. The metric reports a size, without identifying the index; it can belong to a different index than the RAM maximum.",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 129
+        "y": 128,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -3274,7 +3274,7 @@
       "description": "Per Redis process: usage divided by its index count. Database: combined usage across primaries and replicas divided by the logical index count, counted once. N/A when there are no indexes.",
       "gridPos": {
         "x": 0,
-        "y": 137,
+        "y": 136,
         "w": 12,
         "h": 8
       },
@@ -3356,7 +3356,7 @@
       "description": "Per Redis process: usage divided by its index count. Database: combined usage across primaries and replicas divided by the logical index count, counted once. N/A when there are no indexes.",
       "gridPos": {
         "x": 12,
-        "y": 137,
+        "y": 136,
         "w": 12,
         "h": 8
       },
@@ -3432,14 +3432,14 @@
       "title": "VECTOR",
       "type": "text",
       "gridPos": {
-        "h": 3,
-        "w": 24,
         "x": 0,
-        "y": 145
+        "y": 144,
+        "w": 24,
+        "h": 2
       },
       "options": {
-        "mode": "markdown",
-        "content": "Vector RAM components are shown separately. Total vector RAM can include shared allocations absent from the frontend, backend and management measurements."
+        "mode": "html",
+        "content": "<div style=\"line-height:18px\">Total vector RAM can include shared allocations absent from its components.</div>"
       },
       "transparent": true
     },
@@ -3453,10 +3453,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 148
+        "y": 146,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -3535,10 +3535,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 148
+        "y": 146,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -3617,10 +3617,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 156
+        "y": 154,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -3699,10 +3699,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 156
+        "y": 154,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -3781,10 +3781,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 164
+        "y": 162,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -3863,10 +3863,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 164
+        "y": 162,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -3937,17 +3937,17 @@
     },
     {
       "id": 79,
-      "title": "Scalar field indexes",
+      "title": "TEXT",
       "type": "text",
       "gridPos": {
-        "h": 3,
-        "w": 24,
         "x": 0,
-        "y": 172
+        "y": 170,
+        "w": 24,
+        "h": 1
       },
       "options": {
         "mode": "markdown",
-        "content": "TEXT and TAG have RAM metadata and memtables. NUMERIC and GEO have separate memtable and SST measurements, with no RAM metadata series."
+        "content": ""
       },
       "transparent": true
     },
@@ -3961,10 +3961,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 175
+        "y": 171,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4043,10 +4043,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 175
+        "y": 171,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4125,10 +4125,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 24,
         "x": 0,
-        "y": 183
+        "y": 179,
+        "w": 24,
+        "h": 8
       },
       "targets": [
         {
@@ -4198,6 +4198,22 @@
       }
     },
     {
+      "id": 102,
+      "title": "TAG",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 187,
+        "w": 24,
+        "h": 1
+      },
+      "options": {
+        "mode": "markdown",
+        "content": ""
+      },
+      "transparent": true
+    },
+    {
       "id": 82,
       "title": "TAG RAM metadata",
       "type": "timeseries",
@@ -4207,10 +4223,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 191
+        "y": 188,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4289,10 +4305,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 191
+        "y": 188,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4371,10 +4387,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 24,
         "x": 0,
-        "y": 199
+        "y": 196,
+        "w": 24,
+        "h": 8
       },
       "targets": [
         {
@@ -4444,6 +4460,22 @@
       }
     },
     {
+      "id": 103,
+      "title": "NUMERIC",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 204,
+        "w": 24,
+        "h": 1
+      },
+      "options": {
+        "mode": "markdown",
+        "content": ""
+      },
+      "transparent": true
+    },
+    {
       "id": 84,
       "title": "NUMERIC RAM",
       "type": "timeseries",
@@ -4453,10 +4485,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 207
+        "y": 205,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4535,10 +4567,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 207
+        "y": 205,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4608,6 +4640,22 @@
       }
     },
     {
+      "id": 104,
+      "title": "GEO",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 213,
+        "w": 24,
+        "h": 1
+      },
+      "options": {
+        "mode": "markdown",
+        "content": ""
+      },
+      "transparent": true
+    },
+    {
       "id": 86,
       "title": "GEO RAM",
       "type": "timeseries",
@@ -4617,10 +4665,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 215
+        "y": 214,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4699,10 +4747,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 215
+        "y": 214,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4773,17 +4821,17 @@
     },
     {
       "id": 88,
-      "title": "Supporting structures",
+      "title": "Document table",
       "type": "text",
       "gridPos": {
-        "h": 3,
-        "w": 24,
         "x": 0,
-        "y": 223
+        "y": 222,
+        "w": 24,
+        "h": 1
       },
       "options": {
         "mode": "markdown",
-        "content": "Document-table and MISSING measurements cover their memtables and SST files."
+        "content": ""
       },
       "transparent": true
     },
@@ -4797,10 +4845,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 226
+        "y": 223,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4879,10 +4927,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 226
+        "y": 223,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -4952,6 +5000,22 @@
       }
     },
     {
+      "id": 105,
+      "title": "MISSING",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 231,
+        "w": 24,
+        "h": 1
+      },
+      "options": {
+        "mode": "markdown",
+        "content": ""
+      },
+      "transparent": true
+    },
+    {
       "id": 91,
       "title": "MISSING RAM",
       "type": "timeseries",
@@ -4961,10 +5025,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 0,
-        "y": 234
+        "y": 232,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
@@ -5043,10 +5107,10 @@
       },
       "description": "",
       "gridPos": {
-        "h": 8,
-        "w": 12,
         "x": 12,
-        "y": 234
+        "y": 232,
+        "w": 12,
+        "h": 8
       },
       "targets": [
         {
