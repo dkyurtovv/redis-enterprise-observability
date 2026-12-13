@@ -71,6 +71,7 @@ def change(**updates):
 
 
 try:
+    range_start = time.time() - 5
     change(preset='populated')
     eventually(target('Index RAM over time'), FIXTURES['populated']['metrics']['search_indexes_ram_bytes'] * 4.6)
     for cluster, db in [('flex-dmc-demo', '42'), ('flex-neptune-demo', 'demo-search'), ('.*', 'standalone-search')]:
@@ -103,6 +104,15 @@ try:
     change(preset='populated', overrides={'search_disk_text_inverted_index_memtable_bytes': None})
     eventually(target('TEXT memtable RAM'), 0)
     print('Omitted, explicit and missing resource zeros render as zero on healthy shards.', flush=True)
+
+    for cluster, db in [('flex-dmc-demo', '42'), ('flex-neptune-demo', 'demo-search')]:
+        for title, index in [('TEXT memtable RAM', 1), ('VECTOR RAM', 1),
+                             ('Largest shard-local index RAM', 0), ('Largest shard-local index SST storage', 0)]:
+            expr = target(title, index).replace('$cluster', cluster).replace('$db', db)
+            result = request('http://localhost:19090/api/v1/query_range?' + urlencode(
+                {'query': expr, 'start': range_start, 'end': time.time(), 'step': 1}))['data']['result']
+            assert len(result) == 3 and {point['metric']['redis'] for point in result} == {'1', '2', '3'}, (title, result)
+    print('Zero/positive transitions keep one legend entry per Redis process over time.', flush=True)
 
     change(preset='populated', failed_shards=['2'])
     eventually(target('Index RAM over time'), FIXTURES['populated']['metrics']['search_indexes_ram_bytes'] * 3)
