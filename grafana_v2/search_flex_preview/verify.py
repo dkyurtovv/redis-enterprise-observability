@@ -92,16 +92,16 @@ try:
         assert equals('max(redis_server_search_number_of_indexes{cluster=~"$cluster",db=~"$db"})', fixture['index_count']), preset
         assert equals(target('Shared disk cache usage'), fixture['metrics']['search_disk_cache_usage_bytes'] * 4.6), preset
         if preset == 'no_text':
-            assert equals(target('TEXT RAM'), 0)
+            assert equals(target('TEXT RAM metadata'), 0)
             assert equals(target('TEXT SST storage'), 0)
         print('Lifecycle:', preset, flush=True)
 
     for omission in (True, False):
         change(preset='populated', omit_zeros=omission,
                overrides={'search_disk_text_inverted_index_memtable_bytes': 0})
-        eventually(target('TEXT RAM', 1), 0)
+        eventually(target('TEXT memtable RAM'), 0)
     change(preset='populated', overrides={'search_disk_text_inverted_index_memtable_bytes': None})
-    eventually(target('TEXT RAM', 1), 0)
+    eventually(target('TEXT memtable RAM'), 0)
     print('Omitted, explicit and missing resource zeros render as zero on healthy shards.', flush=True)
 
     change(preset='populated', failed_shards=['2'])
