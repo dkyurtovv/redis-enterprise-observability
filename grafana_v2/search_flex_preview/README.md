@@ -40,7 +40,7 @@ Startup seeds one hour of history into a new TSDB before Prometheus starts. Hist
 python3 verify.py
 ```
 
-The verification asserts that the original dashboard is preserved exactly and only one Flex row is appended. It checks the new row's actual queries with both label shapes, lifecycle transitions, aggregation including replicas, zero omission and failures. It temporarily changes the shared mock controls and restores them on exit. Wait for services to start before running it.
+The verification asserts that the original dashboard is preserved except for removing the legacy Memory row and only one Flex row is appended. It checks the new row's actual queries with both label shapes, lifecycle transitions, aggregation including replicas, zero omission, failures, replica-inclusive RAM/SST averages, and undefined averages when there are no indexes. It temporarily changes the shared mock controls and restores them on exit. Wait for services to start before running it.
 
 To stop the preview:
 

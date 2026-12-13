@@ -552,304 +552,6 @@
         "x": 0,
         "y": 18
       },
-      "id": 15,
-      "panels": [],
-      "title": "Memory",
-      "type": "row"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "description": "The memory allocated by all indexes in the bdb",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "lineInterpolation": "stepBefore",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green"
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "decmbytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 0,
-        "y": 19
-      },
-      "id": 47,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "single",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "editorMode": "code",
-          "expr": "(sum by(db) (redis_server_search_used_memory_indexes{cluster=\"$cluster\", db=\"$db\"})) / (1024 * 1024)",
-          "legendFormat": "bdb:{{db}}",
-          "range": true,
-          "refId": "A"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "editorMode": "code",
-          "expr": "redis_server_search_used_memory_indexes{cluster=\"$cluster\", db=\"$db\"} / (1024 * 1024)",
-          "hide": false,
-          "legendFormat": "redis:{{redis}}",
-          "range": true,
-          "refId": "B"
-        }
-      ],
-      "title": "Total Indexes memory",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "description": "The memory usage of the index with the largest memory usage in the shard",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "lineInterpolation": "stepBefore",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green"
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "decmbytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 8,
-        "y": 19
-      },
-      "id": 17,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "single",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "editorMode": "code",
-          "expr": "redis_server_search_largest_memory_index{cluster=\"$cluster\", db=\"$db\"} / (1024 * 1024)",
-          "legendFormat": "redis:{{redis}}",
-          "range": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Max memory index",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "description": "The average memory usage of the indexes in the db",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "lineInterpolation": "stepBefore",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green"
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "unit": "decmbytes"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 16,
-        "y": 19
-      },
-      "id": 49,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "single",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "editorMode": "code",
-          "expr": "(redis_server_search_used_memory_indexes{cluster=\"$cluster\", db=\"$db\"} / redis_server_search_number_of_indexes{cluster=\"$cluster\", db=\"$db\"}) / (1024 * 1024)",
-          "legendFormat": "redis:{{redis}}",
-          "range": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Average memory per index",
-      "type": "timeseries"
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 27
-      },
       "id": 46,
       "panels": [],
       "title": "Indexing performance",
@@ -914,7 +616,7 @@
         "h": 8,
         "w": 7,
         "x": 0,
-        "y": 28
+        "y": 19
       },
       "id": 21,
       "options": {
@@ -1004,7 +706,7 @@
         "h": 8,
         "w": 7,
         "x": 7,
-        "y": 28
+        "y": 19
       },
       "id": 66,
       "options": {
@@ -1041,7 +743,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 36
+        "y": 27
       },
       "id": 6,
       "panels": [],
@@ -1107,7 +809,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 37
+        "y": 28
       },
       "id": 44,
       "options": {
@@ -1211,7 +913,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 45
+        "y": 36
       },
       "id": 4,
       "options": {
@@ -1317,7 +1019,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 45
+        "y": 36
       },
       "id": 52,
       "options": {
@@ -1421,7 +1123,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 53
+        "y": 44
       },
       "id": 53,
       "options": {
@@ -1525,7 +1227,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 53
+        "y": 44
       },
       "id": 2,
       "options": {
@@ -1575,7 +1277,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 61
+        "y": 52
       },
       "id": 41,
       "panels": [],
@@ -1643,7 +1345,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 62
+        "y": 53
       },
       "id": 42,
       "options": {
@@ -1747,7 +1449,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 62
+        "y": 53
       },
       "id": 48,
       "options": {
@@ -1796,7 +1498,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 70
+        "y": 61
       },
       "id": 22,
       "panels": [],
@@ -1862,7 +1564,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 71
+        "y": 62
       },
       "id": 54,
       "options": {
@@ -1964,7 +1666,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 71
+        "y": 62
       },
       "id": 23,
       "options": {
@@ -2055,7 +1757,7 @@
         "h": 7,
         "w": 24,
         "x": 0,
-        "y": 79
+        "y": 70
       },
       "id": 24,
       "options": {
@@ -2153,7 +1855,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 86
+        "y": 77
       },
       "id": 36,
       "panels": [],
@@ -2220,7 +1922,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 87
+        "y": 78
       },
       "id": 28,
       "options": {
@@ -2324,7 +2026,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 87
+        "y": 78
       },
       "id": 65,
       "options": {
@@ -2416,7 +2118,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 87
+        "y": 78
       },
       "id": 64,
       "options": {
@@ -2507,7 +2209,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 95
+        "y": 86
       },
       "id": 55,
       "options": {
@@ -2610,7 +2312,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 95
+        "y": 86
       },
       "id": 56,
       "options": {
@@ -2659,7 +2361,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 103
+        "y": 94
       },
       "id": 31,
       "panels": [],
@@ -2727,7 +2429,7 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 104
+        "y": 95
       },
       "id": 58,
       "options": {
@@ -2868,7 +2570,7 @@
         "h": 7,
         "w": 12,
         "x": 12,
-        "y": 104
+        "y": 95
       },
       "id": 59,
       "options": {
@@ -3009,7 +2711,7 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 111
+        "y": 102
       },
       "id": 61,
       "options": {
@@ -3114,7 +2816,7 @@
         "h": 7,
         "w": 12,
         "x": 12,
-        "y": 111
+        "y": 102
       },
       "id": 60,
       "options": {
@@ -3153,7 +2855,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 118,
+        "y": 109,
         "w": 24,
         "h": 1
       },
@@ -3167,7 +2869,7 @@
         "h": 3,
         "w": 24,
         "x": 0,
-        "y": 119
+        "y": 110
       },
       "options": {
         "mode": "markdown",
@@ -3188,7 +2890,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 122
+        "y": 113
       },
       "targets": [
         {
@@ -3270,7 +2972,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 122
+        "y": 113
       },
       "targets": [
         {
@@ -3352,7 +3054,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 130
+        "y": 121
       },
       "targets": [
         {
@@ -3434,7 +3136,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 138
+        "y": 129
       },
       "targets": [
         {
@@ -3504,12 +3206,176 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 138
+        "y": 129
       },
       "targets": [
         {
           "refId": "A",
           "expr": "sum without (__name__) (label_join(((redis_server_search_largest_index_storage_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))), \"redis\", \"\", \"redis\", \"shard_id\"))",
+          "legendFormat": "redis:{{redis}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "range": true,
+          "instant": false,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "noValue": "N/A",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisCenteredZero": false,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 100,
+      "title": "Average RAM per index",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "description": "Per Redis process: usage divided by its index count. Database: combined usage across primaries and replicas divided by the logical index count, counted once. N/A when there are no indexes.",
+      "gridPos": {
+        "x": 0,
+        "y": 137,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "((sum by (db) (((redis_server_search_indexes_ram_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))))) / (max by (db) ((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1))))) and ((max by (db) ((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))) > 0)",
+          "legendFormat": "bdb:{{db}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "range": true,
+          "instant": false,
+          "editorMode": "code"
+        },
+        {
+          "refId": "B",
+          "expr": "((sum by (cluster,db,redis) (label_join(((redis_server_search_indexes_ram_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))), \"redis\", \"\", \"redis\", \"shard_id\"))) / (max by (cluster,db,redis) (label_join((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)), \"redis\", \"\", \"redis\", \"shard_id\")))) and ((max by (cluster,db,redis) (label_join((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)), \"redis\", \"\", \"redis\", \"shard_id\"))) > 0)",
+          "legendFormat": "redis:{{redis}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "range": true,
+          "instant": false,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "noValue": "N/A",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisCenteredZero": false,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 101,
+      "title": "Average SST storage per index",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "description": "Per Redis process: usage divided by its index count. Database: combined usage across primaries and replicas divided by the logical index count, counted once. N/A when there are no indexes.",
+      "gridPos": {
+        "x": 12,
+        "y": 137,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "((sum by (db) (((redis_server_search_disk_usage{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))))) / (max by (db) ((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1))))) and ((max by (db) ((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))) > 0)",
+          "legendFormat": "bdb:{{db}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "range": true,
+          "instant": false,
+          "editorMode": "code"
+        },
+        {
+          "refId": "B",
+          "expr": "((sum by (cluster,db,redis) (label_join(((redis_server_search_disk_usage{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))), \"redis\", \"\", \"redis\", \"shard_id\"))) / (max by (cluster,db,redis) (label_join((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)), \"redis\", \"\", \"redis\", \"shard_id\")))) and ((max by (cluster,db,redis) (label_join((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)), \"redis\", \"\", \"redis\", \"shard_id\"))) > 0)",
           "legendFormat": "redis:{{redis}}",
           "datasource": {
             "type": "prometheus",
@@ -3569,7 +3435,7 @@
         "h": 3,
         "w": 24,
         "x": 0,
-        "y": 146
+        "y": 145
       },
       "options": {
         "mode": "markdown",
@@ -3590,7 +3456,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 149
+        "y": 148
       },
       "targets": [
         {
@@ -3672,7 +3538,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 149
+        "y": 148
       },
       "targets": [
         {
@@ -3754,7 +3620,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 157
+        "y": 156
       },
       "targets": [
         {
@@ -3836,7 +3702,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 157
+        "y": 156
       },
       "targets": [
         {
@@ -3918,7 +3784,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 165
+        "y": 164
       },
       "targets": [
         {
@@ -4000,7 +3866,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 165
+        "y": 164
       },
       "targets": [
         {
@@ -4077,7 +3943,7 @@
         "h": 3,
         "w": 24,
         "x": 0,
-        "y": 173
+        "y": 172
       },
       "options": {
         "mode": "markdown",
@@ -4098,7 +3964,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 176
+        "y": 175
       },
       "targets": [
         {
@@ -4180,7 +4046,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 176
+        "y": 175
       },
       "targets": [
         {
@@ -4262,7 +4128,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 184
+        "y": 183
       },
       "targets": [
         {
@@ -4344,7 +4210,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 192
+        "y": 191
       },
       "targets": [
         {
@@ -4426,7 +4292,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 192
+        "y": 191
       },
       "targets": [
         {
@@ -4508,7 +4374,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 200
+        "y": 199
       },
       "targets": [
         {
@@ -4590,7 +4456,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 208
+        "y": 207
       },
       "targets": [
         {
@@ -4672,7 +4538,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 208
+        "y": 207
       },
       "targets": [
         {
@@ -4754,7 +4620,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 216
+        "y": 215
       },
       "targets": [
         {
@@ -4836,7 +4702,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 216
+        "y": 215
       },
       "targets": [
         {
@@ -4913,7 +4779,7 @@
         "h": 3,
         "w": 24,
         "x": 0,
-        "y": 224
+        "y": 223
       },
       "options": {
         "mode": "markdown",
@@ -4934,7 +4800,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 227
+        "y": 226
       },
       "targets": [
         {
@@ -5016,7 +4882,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 227
+        "y": 226
       },
       "targets": [
         {
@@ -5098,7 +4964,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 235
+        "y": 234
       },
       "targets": [
         {
@@ -5180,7 +5046,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 235
+        "y": 234
       },
       "targets": [
         {

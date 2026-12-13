@@ -10,10 +10,19 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).parent
 DASHBOARD = json.loads((ROOT / '../dashboards/grafana_v9-11/search/RediSearchFlex.json').read_text())
 ORIGINAL = json.loads((ROOT / '../dashboards/grafana_v9-11/search/RediSearchQPS.json').read_text())
-assert DASHBOARD['panels'][:len(ORIGINAL['panels'])] == ORIGINAL['panels']
+original_panels = json.loads(json.dumps(ORIGINAL['panels']))
+start = next(i for i, panel in enumerate(original_panels) if panel['title'] == 'Memory')
+end = next(i for i in range(start + 1, len(original_panels)) if original_panels[i]['type'] == 'row')
+boundary = original_panels[end]['gridPos']['y']
+removed_height = boundary - original_panels[start]['gridPos']['y']
+PRESERVED = original_panels[:start] + original_panels[end:]
+for panel in PRESERVED:
+    if panel['gridPos']['y'] >= boundary:
+        panel['gridPos']['y'] -= removed_height
+assert DASHBOARD['panels'][:len(PRESERVED)] == PRESERVED
 assert {k: v for k, v in DASHBOARD.items() if k not in ('panels', 'title', 'uid')} == {k: v for k, v in ORIGINAL.items() if k not in ('panels', 'title', 'uid')}
-assert [p['title'] for p in DASHBOARD['panels'][len(ORIGINAL['panels']):] if p['type'] == 'row'] == ['Flex']
-print('Original dashboard preserved exactly; one Flex row appended.', flush=True)
+assert [p['title'] for p in DASHBOARD['panels'][len(PRESERVED):] if p['type'] == 'row'] == ['Flex']
+print('Original panels preserved except the removed Memory row; one Flex row appended.', flush=True)
 FIXTURES = json.loads((ROOT / 'fixtures.json').read_text())
 
 
@@ -29,7 +38,7 @@ def panels(items):
         yield from panels(item.get('panels', []))
 
 
-PANELS = {panel['title']: panel for panel in panels(DASHBOARD['panels'][len(ORIGINAL['panels']):])}
+PANELS = {panel['title']: panel for panel in panels(DASHBOARD['panels'][len(PRESERVED):])}
 
 
 def query(expr, cluster='flex-dmc-demo', db='42', interval='1m'):
@@ -82,6 +91,16 @@ try:
                 assert all(math.isfinite(float(point['value'][1])) for point in result), panel['title']
         assert equals('max(redis_server_search_number_of_indexes{cluster=~"$cluster",db=~"$db"})', 6, cluster=cluster, db=db)
         assert equals(target('Index RAM over time'), FIXTURES['populated']['metrics']['search_indexes_ram_bytes'] * 4.6, cluster=cluster, db=db)
+        for title, key in [('Average RAM per index', 'search_indexes_ram_bytes'),
+                           ('Average SST storage per index', 'search_disk_usage')]:
+            value = FIXTURES['populated']['metrics'][key] / FIXTURES['populated']['index_count']
+            assert equals(target(title), value * 4.6, cluster=cluster, db=db)
+            result = query(target(title, 1), cluster=cluster, db=db)
+            values = {point['metric']['redis']: float(point['value'][1]) for point in result}
+            assert len(result) == 3
+            for redis, factor in [('1', 1), ('2', 1.6), ('3', 2)]:
+                assert math.isclose(values[redis], value * factor)
+
         shard_points = query(target('Index RAM over time', 1), cluster=cluster, db=db)
         assert {point['metric']['redis'] for point in shard_points} == {'1', '2', '3'}
     print('All panel queries run with DMC, Neptune and unlabelled-cluster fixtures.', flush=True)
@@ -92,6 +111,10 @@ try:
         eventually(target('Index RAM over time'), fixture['metrics']['search_indexes_ram_bytes'] * 4.6)
         assert equals('max(redis_server_search_number_of_indexes{cluster=~"$cluster",db=~"$db"})', fixture['index_count']), preset
         assert equals(target('Shared disk cache usage'), fixture['metrics']['search_disk_cache_usage_bytes'] * 4.6), preset
+        if not fixture['index_count']:
+            for title in ('Average RAM per index', 'Average SST storage per index'):
+                assert equals(target(title), None)
+                assert query(target(title, 1)) == []
         if preset == 'no_text':
             assert equals(target('TEXT RAM metadata'), 0)
             assert equals(target('TEXT SST storage'), 0)
