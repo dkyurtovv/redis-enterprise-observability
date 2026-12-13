@@ -3161,7 +3161,7 @@
     },
     {
       "id": 71,
-      "title": "Overall - Database totals include primaries and replicas",
+      "title": "Overall",
       "type": "text",
       "gridPos": {
         "h": 3,
@@ -3350,7 +3350,7 @@
       "description": "Cache usage is separate from index RAM. No capacity or utilization percentage is inferred.",
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
         "y": 130
       },
@@ -3423,18 +3423,18 @@
     },
     {
       "id": 75,
-      "title": "Largest shard-local index",
+      "title": "Largest shard-local index RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Maximum index footprint on one shard process. RAM and SST maxima may belong to different indexes. These metrics cannot identify the largest distributed index.",
+      "description": "Largest index RAM footprint reported by any Redis process, including replicas. The metric reports a size, without identifying the index.",
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
-        "y": 130
+        "x": 0,
+        "y": 138
       },
       "targets": [
         {
@@ -3448,9 +3448,67 @@
           "range": true,
           "instant": false,
           "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "noValue": "N/A",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisCenteredZero": false,
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          }
         },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 93,
+      "title": "Largest shard-local index SST storage",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "description": "Largest index SST footprint reported by any Redis process, including replicas. The metric reports a size, without identifying the index; it can belong to a different index than the RAM maximum.",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 138
+      },
+      "targets": [
         {
-          "refId": "B",
+          "refId": "A",
           "expr": "max(((redis_server_search_largest_index_storage_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))))",
           "legendFormat": "SST storage",
           "datasource": {
@@ -3511,7 +3569,7 @@
         "h": 3,
         "w": 24,
         "x": 0,
-        "y": 138
+        "y": 146
       },
       "options": {
         "mode": "markdown",
@@ -3532,7 +3590,7 @@
         "h": 10,
         "w": 12,
         "x": 0,
-        "y": 141
+        "y": 149
       },
       "targets": [
         {
@@ -3652,7 +3710,7 @@
         "h": 10,
         "w": 12,
         "x": 12,
-        "y": 141
+        "y": 149
       },
       "targets": [
         {
@@ -3719,7 +3777,7 @@
         "h": 3,
         "w": 24,
         "x": 0,
-        "y": 151
+        "y": 159
       },
       "options": {
         "mode": "markdown",
@@ -3740,7 +3798,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 154
+        "y": 162
       },
       "targets": [
         {
@@ -3824,7 +3882,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 154
+        "y": 162
       },
       "targets": [
         {
@@ -3896,7 +3954,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 162
+        "y": 170
       },
       "targets": [
         {
@@ -3980,7 +4038,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 162
+        "y": 170
       },
       "targets": [
         {
@@ -4052,7 +4110,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 170
+        "y": 178
       },
       "targets": [
         {
@@ -4124,7 +4182,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 170
+        "y": 178
       },
       "targets": [
         {
@@ -4196,7 +4254,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 178
+        "y": 186
       },
       "targets": [
         {
@@ -4268,7 +4326,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 178
+        "y": 186
       },
       "targets": [
         {
@@ -4335,7 +4393,7 @@
         "h": 3,
         "w": 24,
         "x": 0,
-        "y": 186
+        "y": 194
       },
       "options": {
         "mode": "markdown",
@@ -4356,7 +4414,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 189
+        "y": 197
       },
       "targets": [
         {
@@ -4428,7 +4486,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 189
+        "y": 197
       },
       "targets": [
         {
@@ -4500,7 +4558,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 197
+        "y": 205
       },
       "targets": [
         {
@@ -4572,7 +4630,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 197
+        "y": 205
       },
       "targets": [
         {
