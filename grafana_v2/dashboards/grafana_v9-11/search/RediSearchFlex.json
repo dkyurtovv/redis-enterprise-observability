@@ -3429,7 +3429,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Largest index RAM footprint reported by any Redis process, including replicas. The metric reports a size, without identifying the index.",
+      "description": "Largest index RAM footprint reported separately by each Redis process, including replicas. The metric reports a size, without identifying the index.",
       "gridPos": {
         "h": 8,
         "w": 12,
@@ -3439,8 +3439,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "max(((redis_server_search_largest_index_ram_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))))",
-          "legendFormat": "RAM",
+          "expr": "label_join(((redis_server_search_largest_index_ram_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))), \"redis\", \"\", \"redis\", \"shard_id\")",
+          "legendFormat": "redis:{{redis}}",
           "datasource": {
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
@@ -3499,7 +3499,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Largest index SST footprint reported by any Redis process, including replicas. The metric reports a size, without identifying the index; it can belong to a different index than the RAM maximum.",
+      "description": "Largest index SST footprint reported separately by each Redis process, including replicas. The metric reports a size, without identifying the index; it can belong to a different index than the RAM maximum.",
       "gridPos": {
         "h": 8,
         "w": 12,
@@ -3509,8 +3509,8 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "max(((redis_server_search_largest_index_storage_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))))",
-          "legendFormat": "SST storage",
+          "expr": "label_join(((redis_server_search_largest_index_storage_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))), \"redis\", \"\", \"redis\", \"shard_id\")",
+          "legendFormat": "redis:{{redis}}",
           "datasource": {
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
