@@ -3684,12 +3684,11 @@
       },
       "options": {
         "legend": {
-          "displayMode": "table",
+          "displayMode": "list",
           "placement": "right",
           "width": 220,
-          "calcs": [
-            "lastNotNull"
-          ]
+          "calcs": [],
+          "showLegend": true
         },
         "tooltip": {
           "mode": "multi",
