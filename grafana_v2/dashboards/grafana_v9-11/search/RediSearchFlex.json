@@ -2885,7 +2885,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "",
+      "description": "RAM used by all Search indexes, including their metadata and memtables.",
       "gridPos": {
         "x": 0,
         "y": 111,
@@ -2967,7 +2967,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "",
+      "description": "Size of the live SST files storing Search index data.",
       "gridPos": {
         "x": 12,
         "y": 111,
@@ -3049,7 +3049,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Cache usage is separate from index RAM. No capacity or utilization percentage is inferred.",
+      "description": "RAM accounted to the shared Search disk cache, including write buffer reservations.",
       "gridPos": {
         "x": 0,
         "y": 119,
@@ -3131,7 +3131,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Largest index RAM footprint reported separately by each Redis process, including replicas. The metric reports a size, without identifying the index.",
+      "description": "RAM used by the largest local index in each Redis process.",
       "gridPos": {
         "x": 0,
         "y": 127,
@@ -3201,7 +3201,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Largest index SST footprint reported separately by each Redis process, including replicas. The metric reports a size, without identifying the index; it can belong to a different index than the RAM maximum.",
+      "description": "Live SST storage used by the largest local index in each Redis process.",
       "gridPos": {
         "x": 12,
         "y": 127,
@@ -3271,7 +3271,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Per Redis process: usage divided by its index count. Database: combined usage across primaries and replicas divided by the logical index count, counted once. N/A when there are no indexes.",
+      "description": "Average index RAM per Redis process. The database line divides combined RAM by the number of logical indexes.",
       "gridPos": {
         "x": 0,
         "y": 135,
@@ -3353,7 +3353,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Per Redis process: usage divided by its index count. Database: combined usage across primaries and replicas divided by the logical index count, counted once. N/A when there are no indexes.",
+      "description": "Average index SST storage per Redis process. The database line divides combined SST storage by the number of logical indexes.",
       "gridPos": {
         "x": 12,
         "y": 135,
@@ -3451,7 +3451,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Total vector RAM can include shared allocations absent from its components.",
+      "description": "Total RAM used by vector indexes and their shared resources.",
       "gridPos": {
         "x": 0,
         "y": 144,
@@ -3959,7 +3959,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "",
+      "description": "RAM used by the term dictionary and optional suffix dictionary.",
       "gridPos": {
         "x": 0,
         "y": 169,
@@ -4221,7 +4221,7 @@
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "",
+      "description": "RAM used by tag value dictionaries and optional suffix dictionaries.",
       "gridPos": {
         "x": 0,
         "y": 186,
