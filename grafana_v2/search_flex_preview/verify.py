@@ -38,7 +38,14 @@ def panels(items):
         yield from panels(item.get('panels', []))
 
 
-PANELS = {panel['title']: panel for panel in panels(DASHBOARD['panels'][len(PRESERVED):])}
+PANELS = {}
+section = None
+for panel in panels(DASHBOARD['panels'][len(PRESERVED):]):
+    if panel['type'] == 'text':
+        section = panel['title']
+    elif panel.get('targets'):
+        name = panel['title'] if section == 'Overall' else f"{section} {panel['title']}"
+        PANELS[name] = panel
 
 
 def query(expr, cluster='flex-dmc-demo', db='42', interval='1m'):
@@ -123,13 +130,13 @@ try:
     for omission in (True, False):
         change(preset='populated', omit_zeros=omission,
                overrides={'search_disk_text_inverted_index_memtable_bytes': 0})
-        eventually(target('TEXT memtable RAM'), 0)
+        eventually(target('TEXT Memtable RAM'), 0)
     change(preset='populated', overrides={'search_disk_text_inverted_index_memtable_bytes': None})
-    eventually(target('TEXT memtable RAM'), 0)
+    eventually(target('TEXT Memtable RAM'), 0)
     print('Omitted, explicit and missing resource zeros render as zero on healthy shards.', flush=True)
 
     for cluster, db in [('flex-dmc-demo', '42'), ('flex-neptune-demo', 'demo-search')]:
-        for title, index in [('TEXT memtable RAM', 1), ('VECTOR RAM', 1),
+        for title, index in [('TEXT Memtable RAM', 1), ('VECTOR RAM', 1),
                              ('Largest shard-local index RAM', 0), ('Largest shard-local index SST storage', 0)]:
             expr = target(title, index).replace('$cluster', cluster).replace('$db', db)
             result = request('http://localhost:19090/api/v1/query_range?' + urlencode(

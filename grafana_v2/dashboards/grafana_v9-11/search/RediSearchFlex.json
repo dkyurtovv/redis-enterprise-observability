@@ -2869,11 +2869,11 @@
         "x": 0,
         "y": 110,
         "w": 24,
-        "h": 2
+        "h": 1
       },
       "options": {
-        "mode": "html",
-        "content": "<div style=\"line-height:18px\">Database totals include primaries and replicas</div>"
+        "mode": "markdown",
+        "content": ""
       },
       "transparent": true
     },
@@ -2888,7 +2888,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 112,
+        "y": 111,
         "w": 12,
         "h": 8
       },
@@ -2970,7 +2970,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 112,
+        "y": 111,
         "w": 12,
         "h": 8
       },
@@ -3052,7 +3052,7 @@
       "description": "Cache usage is separate from index RAM. No capacity or utilization percentage is inferred.",
       "gridPos": {
         "x": 0,
-        "y": 120,
+        "y": 119,
         "w": 24,
         "h": 8
       },
@@ -3134,7 +3134,7 @@
       "description": "Largest index RAM footprint reported separately by each Redis process, including replicas. The metric reports a size, without identifying the index.",
       "gridPos": {
         "x": 0,
-        "y": 128,
+        "y": 127,
         "w": 12,
         "h": 8
       },
@@ -3204,7 +3204,7 @@
       "description": "Largest index SST footprint reported separately by each Redis process, including replicas. The metric reports a size, without identifying the index; it can belong to a different index than the RAM maximum.",
       "gridPos": {
         "x": 12,
-        "y": 128,
+        "y": 127,
         "w": 12,
         "h": 8
       },
@@ -3274,7 +3274,7 @@
       "description": "Per Redis process: usage divided by its index count. Database: combined usage across primaries and replicas divided by the logical index count, counted once. N/A when there are no indexes.",
       "gridPos": {
         "x": 0,
-        "y": 136,
+        "y": 135,
         "w": 12,
         "h": 8
       },
@@ -3356,7 +3356,7 @@
       "description": "Per Redis process: usage divided by its index count. Database: combined usage across primaries and replicas divided by the logical index count, counted once. N/A when there are no indexes.",
       "gridPos": {
         "x": 12,
-        "y": 136,
+        "y": 135,
         "w": 12,
         "h": 8
       },
@@ -3433,28 +3433,28 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 144,
+        "y": 143,
         "w": 24,
-        "h": 2
+        "h": 1
       },
       "options": {
-        "mode": "html",
-        "content": "<div style=\"line-height:18px\">Total vector RAM can include shared allocations absent from its components.</div>"
+        "mode": "markdown",
+        "content": ""
       },
       "transparent": true
     },
     {
       "id": 77,
-      "title": "VECTOR RAM",
+      "title": "RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
-      "description": "",
+      "description": "Total vector RAM can include shared allocations absent from its components.",
       "gridPos": {
         "x": 0,
-        "y": 146,
+        "y": 144,
         "w": 12,
         "h": 8
       },
@@ -3527,7 +3527,7 @@
     },
     {
       "id": 78,
-      "title": "VECTOR SST storage",
+      "title": "SST storage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3536,7 +3536,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 146,
+        "y": 144,
         "w": 12,
         "h": 8
       },
@@ -3609,7 +3609,7 @@
     },
     {
       "id": 94,
-      "title": "VECTOR frontend RAM",
+      "title": "Frontend RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3618,7 +3618,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 154,
+        "y": 152,
         "w": 12,
         "h": 8
       },
@@ -3691,7 +3691,7 @@
     },
     {
       "id": 95,
-      "title": "VECTOR backend RAM",
+      "title": "Backend RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3700,7 +3700,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 154,
+        "y": 152,
         "w": 12,
         "h": 8
       },
@@ -3773,7 +3773,7 @@
     },
     {
       "id": 96,
-      "title": "VECTOR management RAM",
+      "title": "Management RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3782,7 +3782,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 162,
+        "y": 160,
         "w": 12,
         "h": 8
       },
@@ -3855,7 +3855,7 @@
     },
     {
       "id": 97,
-      "title": "VECTOR memtable RAM",
+      "title": "Memtable RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3864,7 +3864,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 162,
+        "y": 160,
         "w": 12,
         "h": 8
       },
@@ -3941,7 +3941,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 170,
+        "y": 168,
         "w": 24,
         "h": 1
       },
@@ -3953,7 +3953,7 @@
     },
     {
       "id": 80,
-      "title": "TEXT RAM metadata",
+      "title": "RAM metadata",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3962,7 +3962,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 171,
+        "y": 169,
         "w": 12,
         "h": 8
       },
@@ -4035,7 +4035,7 @@
     },
     {
       "id": 98,
-      "title": "TEXT memtable RAM",
+      "title": "Memtable RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4044,7 +4044,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 171,
+        "y": 169,
         "w": 12,
         "h": 8
       },
@@ -4117,7 +4117,7 @@
     },
     {
       "id": 81,
-      "title": "TEXT SST storage",
+      "title": "SST storage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4126,7 +4126,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 179,
+        "y": 177,
         "w": 24,
         "h": 8
       },
@@ -4203,7 +4203,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 187,
+        "y": 185,
         "w": 24,
         "h": 1
       },
@@ -4215,7 +4215,7 @@
     },
     {
       "id": 82,
-      "title": "TAG RAM metadata",
+      "title": "RAM metadata",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4224,7 +4224,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 188,
+        "y": 186,
         "w": 12,
         "h": 8
       },
@@ -4297,7 +4297,7 @@
     },
     {
       "id": 99,
-      "title": "TAG memtable RAM",
+      "title": "Memtable RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4306,7 +4306,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 188,
+        "y": 186,
         "w": 12,
         "h": 8
       },
@@ -4379,7 +4379,7 @@
     },
     {
       "id": 83,
-      "title": "TAG SST storage",
+      "title": "SST storage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4388,7 +4388,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 196,
+        "y": 194,
         "w": 24,
         "h": 8
       },
@@ -4465,7 +4465,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 204,
+        "y": 202,
         "w": 24,
         "h": 1
       },
@@ -4477,7 +4477,7 @@
     },
     {
       "id": 84,
-      "title": "NUMERIC RAM",
+      "title": "Memtable RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4486,7 +4486,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 205,
+        "y": 203,
         "w": 12,
         "h": 8
       },
@@ -4559,7 +4559,7 @@
     },
     {
       "id": 85,
-      "title": "NUMERIC SST storage",
+      "title": "SST storage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4568,7 +4568,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 205,
+        "y": 203,
         "w": 12,
         "h": 8
       },
@@ -4645,7 +4645,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 213,
+        "y": 211,
         "w": 24,
         "h": 1
       },
@@ -4657,7 +4657,7 @@
     },
     {
       "id": 86,
-      "title": "GEO RAM",
+      "title": "Memtable RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4666,7 +4666,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 214,
+        "y": 212,
         "w": 12,
         "h": 8
       },
@@ -4739,7 +4739,7 @@
     },
     {
       "id": 87,
-      "title": "GEO SST storage",
+      "title": "SST storage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4748,7 +4748,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 214,
+        "y": 212,
         "w": 12,
         "h": 8
       },
@@ -4825,7 +4825,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 222,
+        "y": 220,
         "w": 24,
         "h": 1
       },
@@ -4837,7 +4837,7 @@
     },
     {
       "id": 89,
-      "title": "Document table RAM",
+      "title": "Memtable RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4846,7 +4846,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 223,
+        "y": 221,
         "w": 12,
         "h": 8
       },
@@ -4919,7 +4919,7 @@
     },
     {
       "id": 90,
-      "title": "Document table SST storage",
+      "title": "SST storage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4928,7 +4928,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 223,
+        "y": 221,
         "w": 12,
         "h": 8
       },
@@ -5005,7 +5005,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 231,
+        "y": 229,
         "w": 24,
         "h": 1
       },
@@ -5017,7 +5017,7 @@
     },
     {
       "id": 91,
-      "title": "MISSING RAM",
+      "title": "Memtable RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -5026,7 +5026,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 232,
+        "y": 230,
         "w": 12,
         "h": 8
       },
@@ -5099,7 +5099,7 @@
     },
     {
       "id": 92,
-      "title": "MISSING SST storage",
+      "title": "SST storage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -5108,7 +5108,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 232,
+        "y": 230,
         "w": 12,
         "h": 8
       },
