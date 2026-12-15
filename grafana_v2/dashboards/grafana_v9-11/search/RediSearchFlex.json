@@ -2850,7 +2850,7 @@
     },
     {
       "id": 67,
-      "title": "Flex",
+      "title": "Disk",
       "type": "row",
       "collapsed": false,
       "gridPos": {
@@ -2879,7 +2879,7 @@
     },
     {
       "id": 72,
-      "title": "Index RAM over time",
+      "title": "Index RAM usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -2961,7 +2961,7 @@
     },
     {
       "id": 73,
-      "title": "SST storage over time",
+      "title": "Index disk usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3043,7 +3043,7 @@
     },
     {
       "id": 74,
-      "title": "Shared disk cache usage",
+      "title": "Shared cache RAM usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3124,316 +3124,12 @@
       }
     },
     {
-      "id": 75,
-      "title": "Largest shard-local index RAM",
-      "type": "timeseries",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "description": "RAM used by the largest local index in each Redis process.",
-      "gridPos": {
-        "x": 0,
-        "y": 127,
-        "w": 12,
-        "h": 8
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "sum without (__name__) (label_join(((redis_server_search_largest_index_ram_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))), \"redis\", \"\", \"redis\", \"shard_id\"))",
-          "legendFormat": "redis:{{redis}}",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "noValue": "N/A",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 0,
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "axisCenteredZero": false,
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            }
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      }
-    },
-    {
-      "id": 93,
-      "title": "Largest shard-local index SST storage",
-      "type": "timeseries",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "description": "Live SST storage used by the largest local index in each Redis process.",
-      "gridPos": {
-        "x": 12,
-        "y": 127,
-        "w": 12,
-        "h": 8
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "sum without (__name__) (label_join(((redis_server_search_largest_index_storage_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))), \"redis\", \"\", \"redis\", \"shard_id\"))",
-          "legendFormat": "redis:{{redis}}",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "noValue": "N/A",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 0,
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "axisCenteredZero": false,
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            }
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      }
-    },
-    {
-      "id": 100,
-      "title": "Average RAM per index",
-      "type": "timeseries",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "description": "Average index RAM per Redis process. The database line divides combined RAM by the number of logical indexes.",
-      "gridPos": {
-        "x": 0,
-        "y": 135,
-        "w": 12,
-        "h": 8
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "((sum by (db) (((redis_server_search_indexes_ram_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))))) / (max by (db) ((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1))))) and ((max by (db) ((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))) > 0)",
-          "legendFormat": "bdb:{{db}}",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        },
-        {
-          "refId": "B",
-          "expr": "((sum by (cluster,db,redis) (label_join(((redis_server_search_indexes_ram_bytes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))), \"redis\", \"\", \"redis\", \"shard_id\"))) / (max by (cluster,db,redis) (label_join((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)), \"redis\", \"\", \"redis\", \"shard_id\")))) and ((max by (cluster,db,redis) (label_join((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)), \"redis\", \"\", \"redis\", \"shard_id\"))) > 0)",
-          "legendFormat": "redis:{{redis}}",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "noValue": "N/A",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 0,
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "axisCenteredZero": false,
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            }
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      }
-    },
-    {
-      "id": 101,
-      "title": "Average SST storage per index",
-      "type": "timeseries",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "description": "Average index SST storage per Redis process. The database line divides combined SST storage by the number of logical indexes.",
-      "gridPos": {
-        "x": 12,
-        "y": 135,
-        "w": 12,
-        "h": 8
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "((sum by (db) (((redis_server_search_disk_usage{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))))) / (max by (db) ((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1))))) and ((max by (db) ((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))) > 0)",
-          "legendFormat": "bdb:{{db}}",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        },
-        {
-          "refId": "B",
-          "expr": "((sum by (cluster,db,redis) (label_join(((redis_server_search_disk_usage{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)) or on (cluster,db,redis,shard_id,instance) (0 * (redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)))), \"redis\", \"\", \"redis\", \"shard_id\"))) / (max by (cluster,db,redis) (label_join((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)), \"redis\", \"\", \"redis\", \"shard_id\")))) and ((max by (cluster,db,redis) (label_join((redis_server_search_number_of_indexes{cluster=~\"$cluster\",db=~\"$db\"} and on (cluster,db,redis,shard_id,instance) (redis_server_up{cluster=~\"$cluster\",db=~\"$db\"} == 1)), \"redis\", \"\", \"redis\", \"shard_id\"))) > 0)",
-          "legendFormat": "redis:{{redis}}",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "noValue": "N/A",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 0,
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "axisCenteredZero": false,
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            }
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      }
-    },
-    {
       "id": 76,
       "title": "VECTOR",
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 143,
+        "y": 127,
         "w": 24,
         "h": 1
       },
@@ -3445,7 +3141,7 @@
     },
     {
       "id": 77,
-      "title": "RAM",
+      "title": "Vector index RAM usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3454,7 +3150,7 @@
       "description": "Total RAM used by vector indexes and their shared resources.",
       "gridPos": {
         "x": 0,
-        "y": 144,
+        "y": 128,
         "w": 12,
         "h": 8
       },
@@ -3527,7 +3223,7 @@
     },
     {
       "id": 78,
-      "title": "SST storage",
+      "title": "Disk usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3536,7 +3232,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 144,
+        "y": 128,
         "w": 12,
         "h": 8
       },
@@ -3609,7 +3305,7 @@
     },
     {
       "id": 94,
-      "title": "Frontend RAM",
+      "title": "Vector buffer RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3618,7 +3314,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 152,
+        "y": 136,
         "w": 12,
         "h": 8
       },
@@ -3691,7 +3387,7 @@
     },
     {
       "id": 95,
-      "title": "Backend RAM",
+      "title": "Vector search structures RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3700,7 +3396,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 152,
+        "y": 136,
         "w": 12,
         "h": 8
       },
@@ -3773,7 +3469,7 @@
     },
     {
       "id": 96,
-      "title": "Management RAM",
+      "title": "Vector coordination RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3782,7 +3478,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 160,
+        "y": 144,
         "w": 12,
         "h": 8
       },
@@ -3855,7 +3551,7 @@
     },
     {
       "id": 97,
-      "title": "Memtable RAM",
+      "title": "Write buffer RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3864,7 +3560,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 160,
+        "y": 144,
         "w": 12,
         "h": 8
       },
@@ -3941,7 +3637,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 168,
+        "y": 152,
         "w": 24,
         "h": 1
       },
@@ -3953,7 +3649,7 @@
     },
     {
       "id": 80,
-      "title": "RAM metadata",
+      "title": "Text dictionaries RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -3962,7 +3658,7 @@
       "description": "RAM used by the term dictionary and optional suffix dictionary.",
       "gridPos": {
         "x": 0,
-        "y": 169,
+        "y": 153,
         "w": 12,
         "h": 8
       },
@@ -4035,7 +3731,7 @@
     },
     {
       "id": 98,
-      "title": "Memtable RAM",
+      "title": "Write buffer RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4044,7 +3740,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 169,
+        "y": 153,
         "w": 12,
         "h": 8
       },
@@ -4117,7 +3813,7 @@
     },
     {
       "id": 81,
-      "title": "SST storage",
+      "title": "Disk usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4126,7 +3822,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 177,
+        "y": 161,
         "w": 24,
         "h": 8
       },
@@ -4203,7 +3899,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 185,
+        "y": 169,
         "w": 24,
         "h": 1
       },
@@ -4215,7 +3911,7 @@
     },
     {
       "id": 82,
-      "title": "RAM metadata",
+      "title": "Tag dictionaries RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4224,7 +3920,7 @@
       "description": "RAM used by tag value dictionaries and optional suffix dictionaries.",
       "gridPos": {
         "x": 0,
-        "y": 186,
+        "y": 170,
         "w": 12,
         "h": 8
       },
@@ -4297,7 +3993,7 @@
     },
     {
       "id": 99,
-      "title": "Memtable RAM",
+      "title": "Write buffer RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4306,7 +4002,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 186,
+        "y": 170,
         "w": 12,
         "h": 8
       },
@@ -4379,7 +4075,7 @@
     },
     {
       "id": 83,
-      "title": "SST storage",
+      "title": "Disk usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4388,7 +4084,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 194,
+        "y": 178,
         "w": 24,
         "h": 8
       },
@@ -4465,7 +4161,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 202,
+        "y": 186,
         "w": 24,
         "h": 1
       },
@@ -4477,7 +4173,7 @@
     },
     {
       "id": 84,
-      "title": "Memtable RAM",
+      "title": "Write buffer RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4486,7 +4182,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 203,
+        "y": 187,
         "w": 12,
         "h": 8
       },
@@ -4559,7 +4255,7 @@
     },
     {
       "id": 85,
-      "title": "SST storage",
+      "title": "Disk usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4568,7 +4264,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 203,
+        "y": 187,
         "w": 12,
         "h": 8
       },
@@ -4645,7 +4341,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 211,
+        "y": 195,
         "w": 24,
         "h": 1
       },
@@ -4657,7 +4353,7 @@
     },
     {
       "id": 86,
-      "title": "Memtable RAM",
+      "title": "Write buffer RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4666,7 +4362,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 212,
+        "y": 196,
         "w": 12,
         "h": 8
       },
@@ -4739,7 +4435,7 @@
     },
     {
       "id": 87,
-      "title": "SST storage",
+      "title": "Disk usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4748,7 +4444,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 212,
+        "y": 196,
         "w": 12,
         "h": 8
       },
@@ -4825,7 +4521,7 @@
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 220,
+        "y": 204,
         "w": 24,
         "h": 1
       },
@@ -4837,7 +4533,7 @@
     },
     {
       "id": 89,
-      "title": "Memtable RAM",
+      "title": "Write buffer RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4846,7 +4542,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 221,
+        "y": 205,
         "w": 12,
         "h": 8
       },
@@ -4919,7 +4615,7 @@
     },
     {
       "id": 90,
-      "title": "SST storage",
+      "title": "Disk usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -4928,7 +4624,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 221,
+        "y": 205,
         "w": 12,
         "h": 8
       },
@@ -5001,11 +4697,11 @@
     },
     {
       "id": 105,
-      "title": "MISSING",
+      "title": "Missing-field indexes",
       "type": "text",
       "gridPos": {
         "x": 0,
-        "y": 229,
+        "y": 213,
         "w": 24,
         "h": 1
       },
@@ -5017,7 +4713,7 @@
     },
     {
       "id": 91,
-      "title": "Memtable RAM",
+      "title": "Write buffer RAM",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -5026,7 +4722,7 @@
       "description": "",
       "gridPos": {
         "x": 0,
-        "y": 230,
+        "y": 214,
         "w": 12,
         "h": 8
       },
@@ -5099,7 +4795,7 @@
     },
     {
       "id": 92,
-      "title": "SST storage",
+      "title": "Disk usage",
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
@@ -5108,7 +4804,7 @@
       "description": "",
       "gridPos": {
         "x": 12,
-        "y": 230,
+        "y": 214,
         "w": 12,
         "h": 8
       },
