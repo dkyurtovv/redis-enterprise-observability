@@ -99,7 +99,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_number_of_indexes{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join((redis_server_search_number_of_indexes{cluster=\"$cluster\", db=\"$db\"}), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -355,7 +355,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_number_of_active_indexes{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join((redis_server_search_number_of_active_indexes{cluster=\"$cluster\", db=\"$db\"}), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -445,7 +445,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_number_of_active_indexes_running_queries{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join((redis_server_search_number_of_active_indexes_running_queries{cluster=\"$cluster\", db=\"$db\"}), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -535,7 +535,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_number_of_active_indexes_indexing{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join((redis_server_search_number_of_active_indexes_indexing{cluster=\"$cluster\", db=\"$db\"}), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -638,7 +638,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_total_indexing_time{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join((redis_server_search_total_indexing_time{cluster=\"$cluster\", db=\"$db\"}), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -728,7 +728,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "rate(redis_server_search_total_indexing_time{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])",
+          "expr": "label_join((rate(redis_server_search_total_indexing_time{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -842,7 +842,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "(redis_server_search_total_active_queries{cluster=\"$cluster\", db=\"$db\"})",
+          "expr": "label_join(((redis_server_search_total_active_queries{cluster=\"$cluster\", db=\"$db\"})), \"redis\", \"\", \"redis\", \"shard_id\")",
           "hide": false,
           "legendFormat": "redis:{{redis}}",
           "range": true,
@@ -947,7 +947,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "((rate(redis_server_search_total_query_execution_time_ms{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])) / (rate(redis_server_search_total_queries_processed{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])))",
+          "expr": "label_join((((rate(redis_server_search_total_query_execution_time_ms{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])) / (rate(redis_server_search_total_queries_processed{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])))), \"redis\", \"\", \"redis\", \"shard_id\")",
           "hide": false,
           "legendFormat": "redis:{{redis}}",
           "range": true,
@@ -1053,7 +1053,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "((rate(redis_server_search_total_query_execution_time_ms{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])) /(rate(redis_server_search_total_query_commands{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])))",
+          "expr": "label_join((((rate(redis_server_search_total_query_execution_time_ms{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])) /(rate(redis_server_search_total_query_commands{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])))), \"redis\", \"\", \"redis\", \"shard_id\")",
           "hide": false,
           "legendFormat": "redis:{{redis}}",
           "range": true,
@@ -1157,7 +1157,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "(rate(redis_server_search_total_queries_processed{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]))",
+          "expr": "label_join(((rate(redis_server_search_total_queries_processed{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]))), \"redis\", \"\", \"redis\", \"shard_id\")",
           "hide": false,
           "legendFormat": "redis:{{redis}}",
           "range": true,
@@ -1261,7 +1261,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "(rate(redis_server_search_total_query_commands{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]))",
+          "expr": "label_join(((rate(redis_server_search_total_query_commands{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]))), \"redis\", \"\", \"redis\", \"shard_id\")",
           "hide": false,
           "legendFormat": "redis:{{redis}}",
           "range": true,
@@ -1367,7 +1367,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum by(db) (redis_server_search_global_total{cluster=\"$cluster\", db=\"$db\"})",
+          "expr": "sum by(db) (((redis_server_search_global_total_user{cluster=\"$cluster\", db=\"$db\"} + redis_server_search_global_total_internal{cluster=\"$cluster\", db=\"$db\"}) or redis_server_search_global_total{cluster=\"$cluster\", db=\"$db\"}))",
           "hide": false,
           "legendFormat": "db:{{db}}",
           "range": true,
@@ -1379,7 +1379,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_global_total{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join((((redis_server_search_global_total_user{cluster=\"$cluster\", db=\"$db\"} + redis_server_search_global_total_internal{cluster=\"$cluster\", db=\"$db\"}) or redis_server_search_global_total{cluster=\"$cluster\", db=\"$db\"})), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -1471,7 +1471,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_global_idle{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join((((redis_server_search_global_idle_user{cluster=\"$cluster\", db=\"$db\"} + redis_server_search_global_idle_internal{cluster=\"$cluster\", db=\"$db\"}) or redis_server_search_global_idle{cluster=\"$cluster\", db=\"$db\"})), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -1482,7 +1482,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum by(db) (redis_server_search_global_total{cluster=\"$cluster\", db=\"$db\"})",
+          "expr": "sum by(db) (((redis_server_search_global_idle_user{cluster=\"$cluster\", db=\"$db\"} + redis_server_search_global_idle_internal{cluster=\"$cluster\", db=\"$db\"}) or redis_server_search_global_idle{cluster=\"$cluster\", db=\"$db\"}))",
           "hide": false,
           "legendFormat": "db:{{db}}",
           "range": true,
@@ -1586,7 +1586,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_errors_indexing_failures{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join((redis_server_search_errors_indexing_failures{cluster=\"$cluster\", db=\"$db\"}), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -1688,7 +1688,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_errors_for_index_with_max_failures{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join((redis_server_search_errors_for_index_with_max_failures{cluster=\"$cluster\", db=\"$db\"}), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -1944,7 +1944,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_bytes_collected{cluster=\"$cluster\", db=\"$db\"} / (1024*1024)",
+          "expr": "label_join(((redis_server_search_gc_bytes_collected{cluster=\"$cluster\", db=\"$db\"} or redis_server_search_bytes_collected{cluster=\"$cluster\", db=\"$db\"}) / (1024*1024)), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -1955,7 +1955,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "(sum by(db) (redis_server_search_bytes_collected{cluster=\"$cluster\", db=\"$db\"}))/ (1024*1024)",
+          "expr": "(sum by(db) ((redis_server_search_gc_bytes_collected{cluster=\"$cluster\", db=\"$db\"} or redis_server_search_bytes_collected{cluster=\"$cluster\", db=\"$db\"})))/ (1024*1024)",
           "hide": false,
           "legendFormat": "db:{{db}}",
           "range": true,
@@ -2048,7 +2048,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "rate(redis_server_search_bytes_collected{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]) / rate(redis_server_search_total_cycles{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])\n",
+          "expr": "label_join(((rate(redis_server_search_gc_bytes_collected{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]) or rate(redis_server_search_bytes_collected{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])) / (rate(redis_server_search_gc_total_cycles{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]) or rate(redis_server_search_total_cycles{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]))), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -2140,7 +2140,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "rate(redis_server_search_total_ms_run{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]) / rate(redis_server_search_total_cycles{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])\n",
+          "expr": "label_join(((rate(redis_server_search_gc_total_ms_run{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]) or rate(redis_server_search_total_ms_run{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval])) / (rate(redis_server_search_gc_total_cycles{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]) or rate(redis_server_search_total_cycles{cluster=\"$cluster\", db=\"$db\"}[$__rate_interval]))), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -2231,7 +2231,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_total_docs_not_collected_by_gc{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join(((redis_server_search_gc_total_docs_not_collected{cluster=\"$cluster\", db=\"$db\"} or redis_server_search_total_docs_not_collected_by_gc{cluster=\"$cluster\", db=\"$db\"})), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -2242,7 +2242,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum by(db) (redis_server_search_total_docs_not_collected_by_gc{cluster=\"$cluster\", db=\"$db\"})",
+          "expr": "sum by(db) ((redis_server_search_gc_total_docs_not_collected{cluster=\"$cluster\", db=\"$db\"} or redis_server_search_total_docs_not_collected_by_gc{cluster=\"$cluster\", db=\"$db\"}))",
           "hide": false,
           "legendFormat": "db:{{db}}",
           "range": true,
@@ -2334,7 +2334,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "redis_server_search_marked_deleted_vectors{cluster=\"$cluster\", db=\"$db\"}",
+          "expr": "label_join(((redis_server_search_gc_marked_deleted_vectors{cluster=\"$cluster\", db=\"$db\"} or redis_server_search_marked_deleted_vectors{cluster=\"$cluster\", db=\"$db\"})), \"redis\", \"\", \"redis\", \"shard_id\")",
           "legendFormat": "redis:{{redis}}",
           "range": true,
           "refId": "A"
@@ -2345,7 +2345,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "sum by(db) (redis_server_search_marked_deleted_vectors{cluster=\"$cluster\", db=\"$db\"})",
+          "expr": "sum by(db) ((redis_server_search_gc_marked_deleted_vectors{cluster=\"$cluster\", db=\"$db\"} or redis_server_search_marked_deleted_vectors{cluster=\"$cluster\", db=\"$db\"}))",
           "hide": false,
           "legendFormat": "db:{{db}}",
           "range": true,
